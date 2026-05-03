@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Global | Fly Anywhere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo" onclick="showHome()">
+            <i class="fa-solid fa-plane-departure"></i> TRAVEL <span>GLOBAL</span>
+        </div>
+        <ul class="nav-links">
+            <li onclick="showHome()">HOME</li>
+            <li onclick="showDestinationsPage()">DESTINATIONS</li>
+            <li onclick="showBlogs()">BLOGS</li>
+            <li onclick="showAbout()">ABOUT</li>
+            <li onclick="scrollToContact()">CONTACT</li>
+        </ul>
+        <button class="btn-login" onclick="openLogin()">
+            <i class="fa-solid fa-user"></i> LOGIN
+        </button>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content"></div>
+
+    <!-- FOOTER -->
+    <footer id="footer-section">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3><i class="fa-solid fa-plane-departure"></i> TRAVEL <span>GLOBAL</span></h3>
+                <p>Your guide to the world's most beautiful countries and cities. Explore 8 countries and 24 iconic cities.</p>
+                <p class="footer-uni">BS Computer Science Project | University of Gujrat</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li onclick="showHome()"><i class="fa-solid fa-chevron-right"></i> Home</li>
+                    <li onclick="showDestinationsPage()"><i class="fa-solid fa-chevron-right"></i> Destinations</li>
+                    <li onclick="showBlogs()"><i class="fa-solid fa-chevron-right"></i> Blogs</li>
+                    <li onclick="showAbout()"><i class="fa-solid fa-chevron-right"></i> About Us</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-envelope"></i> help@travelglobal.com</p>
+                <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+                <p><i class="fa-solid fa-location-dot"></i> University of Gujrat, Pakistan</p>
+            </div>
+            <div>
+                <h4>Follow Us</h4>
+                <p class="footer-follow-text">Stay connected for travel tips!</p>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Travel Global | BS Computer Science | University of Gujrat</p>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="modal-backdrop" style="display:none;">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeLogin()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+                <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+            </div>
+            <!-- LOGIN -->
+            <div id="form-login">
+                <div class="modal-header">
+                    <i class="fa-solid fa-plane-departure modal-icon"></i>
+                    <h2>Welcome Back!</h2>
+                    <p>Login to plan your next journey</p>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" id="login-email">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" id="login-pass">
+                    <i class="fa-solid fa-eye toggle-eye" onclick="togglePassword('login-pass',this)"></i>
+                </div>
+                <div class="forgot-row">
+                    <a href="#" onclick="showForgot()">Forgot Password?</a>
+                </div>
+                <button class="btn-modal-submit" onclick="handleLogin()">LOGIN <i class="fa-solid fa-arrow-right"></i></button>
+                <p class="switch-text">Don't have an account? <span onclick="switchTab('register')">Register here</span></p>
+            </div>
+            <!-- REGISTER -->
+            <div id="form-register" style="display:none;">
+                <div class="modal-header">
+                    <i class="fa-solid fa-user-plus modal-icon"></i>
+                    <h2>Create Account</h2>
+                    <p>Join Travel Global today!</p>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Full Name" id="reg-name">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email Address" id="reg-email">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" id="reg-pass">
+                    <i class="fa-solid fa-eye toggle-eye" onclick="togglePassword('reg-pass',this)"></i>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Confirm Password" id="reg-pass2">
+                </div>
+                <button class="btn-modal-submit" onclick="handleRegister()">CREATE ACCOUNT <i class="fa-solid fa-arrow-right"></i></button>
+                <p class="switch-text">Already have an account? <span onclick="switchTab('login')">Login here</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
